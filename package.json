@@ -1,6 +1,6 @@
 {
   "name": "dsh-daily-usage",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "DeepSeek Harness (DSH) plugin: per-day token usage from every local session log (all workspaces, root + subagent sessions, retries and summaries), with a yearly activity heatmap, daily trend and history. · DSH 插件：统计本机全部会话（含子代理）的 Token 用量，提供一年活跃热力图、每日趋势与按日历史。",
   "type": "module",
   "main": "./host.js",
@@ -33,7 +33,7 @@
   ],
   "engines": {
     "node": ">=22.19.0",
-    "dsh": ">=0.1.0-rc.2 <0.4.0-0"
+    "dsh": ">=0.1.0-rc.2"
   },
   "license": "MIT",
   "repository": {

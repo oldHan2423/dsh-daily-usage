@@ -2,13 +2,13 @@
 
 在 DeepSeek Harness（DSH）的本地 Web 界面中查看每日 Token 用量：只读本机会话日志，覆盖所有工作区与会话，提供今日预览、一年活跃热力图、每日趋势与历史明细。
 
-版本 0.1.0 · MIT License · [English](README.en.md)
+版本 0.1.1 · MIT License · [English](README.en.md)
 
 [![powered by dsh](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
 [![作者 oldHan2423](https://img.shields.io/badge/author-oldHan2423-4D6BFE?style=flat-square&logo=github&logoColor=white)](https://github.com/oldHan2423)
-[![version 0.1.0](https://img.shields.io/badge/version-0.1.0-3B82F6?style=flat-square)](https://github.com/oldHan2423/dsh-daily-usage)
+[![version 0.1.1](https://img.shields.io/badge/version-0.1.1-3B82F6?style=flat-square)](https://github.com/oldHan2423/dsh-daily-usage)
 [![license MIT](https://img.shields.io/badge/license-MIT-3DDC97?style=flat-square)](LICENSE)
-[![dsh >=0.1.0-rc.2 <0.4.0-0](https://img.shields.io/badge/dsh-%3E%3D0.1.0--rc.2_%3C0.4.0--0-8B5CF6?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness)
+[![dsh >=0.1.0-rc.2](https://img.shields.io/badge/dsh-%3E%3D0.1.0--rc.2-8B5CF6?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness)
 [![node >=22.19](https://img.shields.io/badge/node-%3E%3D22.19-5FA04E?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
 
 ![Token 用量面板](assets/light.png)
@@ -44,7 +44,7 @@
 
 ## 安装
 
-需要 DeepSeek Harness（DSH）**0.1.0-rc.2 及以上、低于 0.4.0**，并且是带 Web 界面的桌面版或 Web 客户端。`package.json` 顶层声明了 `engines.dsh: ">=0.1.0-rc.2 <0.4.0-0"` 与 `engines.node: ">=22.19.0"`，`dsh.client.platform` 为 `"web"`。
+需要 DeepSeek Harness（DSH）**0.1.0-rc.2 及以上**（不设上限），并且是带 Web 界面的桌面版或 Web 客户端。`package.json` 顶层声明了 `engines.dsh: ">=0.1.0-rc.2"` 与 `engines.node: ">=22.19.0"`，`dsh.client.platform` 为 `"web"`。
 
 从 npm 安装到桌面版的 `desktop` profile：
 
@@ -66,7 +66,7 @@ dsh plugin --profile desktop add github:oldHan2423/dsh-daily-usage
 - **0.1.0-rc.2 到 0.1.5-alpha.1**：没有 `main` 槽与 `layout.selectPanel`。同一完整页面自动注册为设置页（「设置 → Token 用量」）；左下预览卡仍可展开今日用量，卡片底部提示「完整面板在 设置 → Token 用量」，点击卡片不打开主面板。
 - **注册方式与安装预检**：插件不声明 `peerDependencies`，而是通过运行时能力检测兼容：`slots.inject` 存在时注册 `main` 槽，否则注册为设置页；`layout.selectPanel` 存在时预览卡打开主面板，否则显示设置页提示。旧版 DSH 的安装预检行为不同：0.1.7 到 0.2.0 只读取 `peerDependencies`、不读取 `engines.dsh`，0.2.1-rc.5 起才读取顶层 `engines.dsh`。
 - **兼容性依据**：旧版兼容性来自对旧版 npm 包源码的核对，以及旧格式日志样本（v0/v3/v4）的离线验证；未在每个旧版本上逐一真机启动验证。实测环境见「兼容性与已知限制」。
-- **版本范围与设置页核对**：`engines.dsh` 对预发布版本的匹配已对照 DSH 0.3.0-rc.5 的安装预检源码确认（其使用 `semver.satisfies(..., { includePrerelease: true })`）：`>=0.1.0-rc.2 <0.4.0-0` 覆盖 0.1.0-rc.2 至 0.3.x 的预发布与稳定版，排除 0.4.0 及以上版本以及比 0.1.0-rc.2 更早的 0.1.0-alpha 预发布；`settings.section` 自 0.1.0-rc.2 起存在（旧版 `ui-settings` 类型已核对）。
+- **版本范围与设置页核对**：`engines.dsh` 只设下限 `>=0.1.0-rc.2`、不设上限，以免 DSH 发布新版本（例如 0.4.0-rc.1）时被安装预检拦截。对预发布版本的匹配已对照 DSH 的安装预检源码确认（其使用 `semver.satisfies(..., { includePrerelease: true })`；0.3.0-rc.5 与 0.4.0-rc.1 两版均已核对）。已在 0.3.0-rc.5 与 0.4.0-rc.1 上实测运行（0.4.0-rc.1 下 `main` 槽、`layout.selectPanel`、`webServer` 路由与 `--dsw-alias-*` 主题变量均与旧版一致）；更新的版本未逐一实测，若 DSH 后续更改插件接口，可能需要更新插件。`settings.section` 自 0.1.0-rc.2 起存在（旧版 `ui-settings` 类型已核对）。
 
 ## 使用
 
@@ -177,8 +177,8 @@ dsh plugin --profile desktop add github:oldHan2423/dsh-daily-usage
 
 ### 已验证环境
 
-- 实测环境：DSH 桌面版 **0.3.0-rc.5**，Windows。
-- 版本范围：`package.json` 顶层 `engines.dsh: ">=0.1.0-rc.2 <0.4.0-0"`、`engines.node: ">=22.19.0"`（DSH 自带 Node 24）。
+- 实测环境：DSH 桌面版 **0.3.0-rc.5** 与 **0.4.0-rc.1**，Windows。
+- 版本范围：`package.json` 顶层 `engines.dsh: ">=0.1.0-rc.2"`（只设下限、不设上限）、`engines.node: ">=22.19.0"`（DSH 自带 Node 24）。
 - 运行依赖：宿主端为纯 ESM，零第三方依赖；zstd 解压使用 Node 内置 `zlib` 的 `zstdDecompressSync`。
 - 旧版兼容性依据：对旧版 npm 包源码的核对，以及旧格式日志样本（v0/v3/v4）的离线验证；未在每个旧版本上逐一真机启动验证。
 - macOS 与 Linux 未验证：宿主端代码只使用 Node 内置模块，没有 Windows 专有调用，但未在这两个平台实测。

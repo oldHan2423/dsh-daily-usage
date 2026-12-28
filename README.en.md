@@ -2,13 +2,13 @@
 
 View your daily token usage in the DeepSeek Harness (DSH) Web interface: a local-only plugin that reads your machine's session logs across all workspaces and sessions, with a today preview, a yearly activity heatmap, a daily trend, and a day-by-day history table.
 
-Version 0.1.0 · MIT License · [中文](README.md)
+Version 0.1.1 · MIT License · [中文](README.md)
 
 [![powered by dsh](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
 [![author oldHan2423](https://img.shields.io/badge/author-oldHan2423-4D6BFE?style=flat-square&logo=github&logoColor=white)](https://github.com/oldHan2423)
-[![version 0.1.0](https://img.shields.io/badge/version-0.1.0-3B82F6?style=flat-square)](https://github.com/oldHan2423/dsh-daily-usage)
+[![version 0.1.1](https://img.shields.io/badge/version-0.1.1-3B82F6?style=flat-square)](https://github.com/oldHan2423/dsh-daily-usage)
 [![license MIT](https://img.shields.io/badge/license-MIT-3DDC97?style=flat-square)](LICENSE)
-[![dsh >=0.1.0-rc.2 <0.4.0-0](https://img.shields.io/badge/dsh-%3E%3D0.1.0--rc.2_%3C0.4.0--0-8B5CF6?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness)
+[![dsh >=0.1.0-rc.2](https://img.shields.io/badge/dsh-%3E%3D0.1.0--rc.2-8B5CF6?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness)
 [![node >=22.19](https://img.shields.io/badge/node-%3E%3D22.19-5FA04E?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
 
 ![Token usage panel](assets/light.png)
@@ -44,7 +44,7 @@ Version 0.1.0 · MIT License · [中文](README.md)
 
 ## Installation
 
-Requires DeepSeek Harness (DSH) **0.1.0-rc.2 or newer and below 0.4.0**, and a desktop or Web client with the DSH Web UI. The top level of `package.json` declares `engines.dsh: ">=0.1.0-rc.2 <0.4.0-0"` and `engines.node: ">=22.19.0"`; `dsh.client.platform` is `"web"`.
+Requires DeepSeek Harness (DSH) **0.1.0-rc.2 or newer** (no upper bound), and a desktop or Web client with the DSH Web UI. The top level of `package.json` declares `engines.dsh: ">=0.1.0-rc.2"` and `engines.node: ">=22.19.0"`; `dsh.client.platform` is `"web"`.
 
 Install from npm into the `desktop` profile of the desktop app:
 
@@ -66,7 +66,7 @@ dsh plugin --profile desktop add github:oldHan2423/dsh-daily-usage
 - **0.1.0-rc.2 through 0.1.5-alpha.1** — there is no `main` slot and no `layout.selectPanel`. The same full page is registered automatically as a settings page ("设置 → Token 用量", Settings → Token usage). The lower-left preview card still expands to show today's usage, the bottom of the card says "完整面板在 设置 → Token 用量" (the full panel is under Settings → Token usage), and clicking the card does not open the main panel.
 - **Registration and install prechecks** — the plugin does not declare `peerDependencies`; it adapts through runtime capability checks: when `slots.inject` exists it registers a `main` slot, otherwise it registers a settings page; when `layout.selectPanel` exists the preview card opens the main panel, otherwise it shows the settings-page hint. Older DSH versions behave differently during install prechecks: 0.1.7 through 0.2.0 read only `peerDependencies` and do not read `engines.dsh`; reading the top-level `engines.dsh` begins with 0.2.1-rc.5.
 - **Basis for older-version compatibility** — compatibility with older versions is based on reviewing the source of older npm packages and offline verification with legacy log samples (v0/v3/v4); it was not verified by launching each older version on a real machine. See "Compatibility and limitations" for the verified environment.
-- **Version-range and settings-slot checks** — prerelease matching of `engines.dsh` was confirmed against the install-precheck source of DSH 0.3.0-rc.5 (which uses `semver.satisfies(..., { includePrerelease: true })`): `>=0.1.0-rc.2 <0.4.0-0` covers the prerelease and stable versions from 0.1.0-rc.2 through 0.3.x, and excludes 0.4.0 and above as well as the earlier 0.1.0-alpha prereleases; `settings.section` has existed since 0.1.0-rc.2 (verified against the older `ui-settings` types).
+- **Version-range and settings-slot checks** — `engines.dsh` sets only a lower bound, `>=0.1.0-rc.2`, with no upper bound, so a newly released DSH version (for example 0.4.0-rc.1) is not blocked by the install precheck. Prerelease matching was confirmed against the install-precheck source of DSH (which uses `semver.satisfies(..., { includePrerelease: true })`; both 0.3.0-rc.5 and 0.4.0-rc.1 were checked). Runtime testing covers 0.3.0-rc.5 and 0.4.0-rc.1 (under 0.4.0-rc.1 the `main` slot, `layout.selectPanel`, `webServer` routes and `--dsw-alias-*` theme variables are the same as in older versions); newer versions have not been tested individually, and a future change to DSH's plugin interfaces may require an update to the plugin. `settings.section` has existed since 0.1.0-rc.2 (verified against the older `ui-settings` types).
 
 ## Usage
 
@@ -177,8 +177,8 @@ Every usage bucket contains `i` (input / `inputTokens`), `o` (output / `outputTo
 
 ### Verified environment
 
-- Tested on: DSH Desktop **0.3.0-rc.5**, Windows.
-- Version range: top-level `engines.dsh: ">=0.1.0-rc.2 <0.4.0-0"` and `engines.node: ">=22.19.0"` in `package.json` (DSH ships Node 24).
+- Tested on: DSH Desktop **0.3.0-rc.5** and **0.4.0-rc.1**, Windows.
+- Version range: top-level `engines.dsh: ">=0.1.0-rc.2"` (lower bound only, no upper bound) and `engines.node: ">=22.19.0"` in `package.json` (DSH ships Node 24).
 - Runtime dependencies: the host side is plain ESM with zero third-party dependencies; zstd decompression uses Node's built-in `zlib` `zstdDecompressSync`.
 - Basis for older-version compatibility: review of older npm package sources and offline verification with legacy log samples (v0/v3/v4); older versions were not individually launched and verified on real machines.
 - macOS and Linux are not verified: the host code uses only Node built-in modules and makes no Windows-specific calls, but it has not been tested on those platforms.
